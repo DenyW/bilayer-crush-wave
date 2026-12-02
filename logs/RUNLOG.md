@@ -1,4 +1,4 @@
-﻿# RUNLOG
+# RUNLOG
 
 All times are Asia/Shanghai.  Git is not installed in this environment; file
 hashes are used instead of commit ids.
@@ -25,7 +25,7 @@ machine and is kept for the record. Current machine:
 | licence | ANSYS licensing; a 1-element deck and a 16 006-node honeycomb deck both reach normal termination |
 | CPUs / RAM | 16 logical / 64 GB |
 | LaTeX | **none** (no pdflatex, xelatex, miktex, tectonic); `paper/main.pdf` cannot be rebuilt here yet |
-| Python | DSH runtime 3.12 with numpy 2.3.5 / scipy 1.16.3 / sympy 1.14.0 / matplotlib 3.10.7 installed in `C:\Users\DELL\AppData\Local\dsh-pylibs` (ASCII path; the workspace path is non-ASCII and breaks site-packages discovery) |
+| Python | DSH runtime 3.12 with numpy 2.3.5 / scipy 1.16.3 / sympy 1.14.0 / matplotlib 3.10.7 installed in `a separate site-packages directory` (ASCII path; the workspace path is non-ASCII and breaks site-packages discovery) |
 | git | still not available |
 
 **Stage 3 work done in session 2** (details in `fe/FE_STATUS.md`):
@@ -336,13 +336,13 @@ falling back to the inert `*CONTACT_AUTOMATIC_*` plate contact).
 * limitations, data availability and conclusions rewritten.
 
 **LaTeX installed** (TeX Live 2026 scheme-basic + elsarticle, from the TUNA CTAN
-mirror, at `C:\Users\DELL\texlive\2026`).  The manuscript compiles cleanly:
+mirror, at `<texlive>/2026`).  The manuscript compiles cleanly:
 `paper/main.pdf`, 26 pages, no undefined references or citations, two overfull
 boxes of 4.9 pt and 1.3 pt.
 
 Two LaTeX pitfalls hit and fixed: control sequences cannot contain digits
 (`\feSigma300` had to become `\feSigmaRef`), and the TeX installer cannot run
-from the non-ASCII workspace path (run from `C:\Users\DELL\AppData\Local\texinst`).
+from the non-ASCII workspace path (run from `an ASCII-only directory`).
 
 `review/self_review.md` rewritten: verdict now "submittable after minor
 revision", F1/F3 closed, F2 half-closed, I4 (the inequality) is the important

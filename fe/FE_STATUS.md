@@ -1,4 +1,4 @@
-﻿# Stage 3 鈥?LS-DYNA status (this machine, 2026-11-30/12-01)
+# Stage 3 鈥?LS-DYNA status (this machine, 2026-11-30/12-01)
 
 ## 1. Environment audit (done)
 
@@ -10,7 +10,7 @@
 | hardware | 16 logical CPUs, 64 GB RAM |
 | LS-PrePost | 4.9 / 4.10 / 4.11 / 2025R1 and R13 (post-processing only) |
 | LaTeX | **none** on this machine (no pdflatex/xelatex/miktex); `paper/main.pdf` was built on the old machine |
-| Python | DSH runtime 3.12 + numpy 2.3.5 / scipy 1.16.3 / sympy 1.14.0 / matplotlib 3.10.7 in `C:\Users\DELL\AppData\Local\dsh-pylibs` (ASCII path required 鈥?the workspace path is non-ASCII) |
+| Python | DSH runtime 3.12 + numpy 2.3.5 / scipy 1.16.3 / sympy 1.14.0 / matplotlib 3.10.7 in `a separate site-packages directory` (ASCII path required 鈥?the workspace path is non-ASCII) |
 
 Solver invocation used everywhere:
 
