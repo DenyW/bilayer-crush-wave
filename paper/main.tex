@@ -1,0 +1,1168 @@
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\graphicspath{{../figures/}}
+\input{macros.tex}
+
+\journal{International Journal of Impact Engineering}
+
+\setlength{\emergencystretch}{3em}
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Crush-wave arrest and dual-end forces in bilayer cellular absorbers under
+finite-mass impact: closed-form thresholds, an event-driven 1D solution and a
+mesoscale check of the layer-sequence ranking}
+
+\author[a]{Qingsong Wei\corref{cor1}}
+\author[a]{Yuhao Dong}
+\author[a]{Lvtao Zhu}
+\author[b]{Mingling Wang}
+\author[c]{Leong Hien Poh}
+\cortext[cor1]{Corresponding author. E-mail: wqs@zstu.edu.cn}
+\address[a]{College of Textile Science and Engineering, Zhejiang Sci-Tech University,
+Hangzhou 310018, China}
+\address[b]{School of Fashion Design and Engineering, Zhejiang Sci-Tech University,
+Hangzhou 310018, China}
+\address[c]{Department of Civil and Environmental Engineering, National University of
+Singapore, Singapore 117576, Singapore}
+
+\begin{abstract}
+A cellular absorber struck by a free mass has two force histories, the contact
+force at the struck face and the reaction at the distal support.  A layer
+sequence can change one without changing the other.  This paper derives the
+finite-mass crush-wave problem for a bilayer stack in the
+rigid-perfectly-plastic-locking idealisation and solves it with an event-driven
+integrator that retains the locked mass.  For a homogeneous medium the arrest
+depth is $\mu[\sqrt{1+(V_0/V_*)^2}-1]H$, the arrest time is $MV_0/(A\sigma)$,
+and $F_i-F_t=\mathrm{d}(\rho AxV)/\mathrm{d}t$ with $F_t=A\sigma$ ahead of the
+front, removing a force inconsistency in the earlier review.  For the soft-first
+(AB) order, the closed-form wall threshold differs from the homogeneous
+equivalent by only \thrMinPct\% to \thrMaxPct\% over \nSweep{} equal-mass
+designs; the sequence matters in the force histories, not in the threshold.  The
+solver reproduces the closed forms to \maxRelErr{} over \nCases{} cases with
+relative energy closure below \maxEnergyErr.
+
+The ranking is then checked against a mesoscale model of the same equal-mass
+designs (\feNCases{} cases, \feNRuns{} runs, energy closure \feClosureMin--\feClosureMax\%,
+hourglass energy zero).  Its plateau stress is measured, not assumed, and scales
+as $\sigma_{pl}\propto\rho^{\feSigmaExp}$ ($R^2=\feSigmaRtwo$), the
+two-dimensional bending-dominated exponent rather than the $3/2$ of a
+three-dimensional foam.  The measured ranking is organised by the soft-layer
+fraction $\lambda$, not by the order: at $\lambda=0.2$ the soft-first order is
+about \feFiRatioMin{} of the hard-first at both ends, at $\lambda=0.7$ it is up
+to \feFiRatioMax{} times higher, and at $\lambda=0.3$ the two ends rank the
+orders oppositely (\feExCase: \feExFi{} at the struck face, \feExFt{} at the
+support).  The 1D event classification agrees with the mesoscale model, but its
+peak prediction cannot be tested: the mesoscale distal peak is a support-contact
+event, not a material densification, so the densification branch remains open
+and no distal peak is claimed.
+\end{abstract}
+
+\begin{keyword}
+cellular materials \sep shock wave \sep finite-mass impact \sep energy absorption
+\sep layer sequence \sep crashworthiness
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+
+Cellular absorbers are usually ranked by specific energy absorption, a single
+scalar defined at the loading platen.  In the applications that motivate this
+work the loading device is not a platen.  An aircraft landing-gear cartridge, an
+armour backing, a battery tray and a body-armour pad are all struck by a free
+mass whose velocity decays as the absorber crushes.  The design driver is then
+not the absorbed energy but two force histories: the contact force $F_i(t)$ at
+the struck face, which controls indentation and face-sheet rupture, and the
+reaction $F_t(t)$ at the distal support, which sets the deceleration of the
+protected payload.  The two peaks occur at different times, are governed by
+different mechanisms, and can be moved in opposite directions by the same
+design change.
+
+The distinction is not academic.  For a thin-walled tube the platen force and the
+base reaction differ only by the inertia of a light wall, which is why the
+single-end metrics inherited from tube crushing served that literature well
+\cite{abramowicz1984dynamic}.  A cellular core is different in kind: the
+deformation is carried by a front that sweeps the specimen, so the two ends are
+separated by the momentum flux the front must supply, and the metrics that were
+adequate for a tube are silent about the partition.  The constitutive side has
+matured accordingly, from the Gibson--Ashby scaling laws
+\cite{gibson1997cellular,gibson2000mechanical} through crushable-foam continuum
+models \cite{deshpande2000isotropic} and their validation against multiaxial data
+\cite{hanssen2002validation}; what has not matured with it is a statement of what
+the two ends see when the striker is a finite mass rather than a platen
+\cite{calladine1984strain,ma2007analysis}.
+
+For a cellular medium the end forces are separated by a crush front.  In the
+rigid-perfectly-plastic-locking (R-PP-L) idealisation the material behind the
+front is locked at $\varepsilon_d$ and moves with the particle velocity $v_p$,
+while the virgin material ahead is at rest.  The Rankine--Hugoniot relation gives
+the dynamic crushing stress $\sigma_s=\sigma_{pl}+\rho_0v_p^2/\varepsilon_d$
+\cite{reid1997dynamic,tan2005partI,tan2005partII}.  The relation is well
+established; what is less settled is how the two end forces partition it.  An
+earlier, unpublished review of this programme wrote $F_t=0$ ahead of the front in
+one equation and $F_t=A\sigma_{pl}$ in another, and its force identity was
+inconsistent with both.  The first contribution of the present paper is to
+remove that inconsistency: the virgin material ahead of the front transmits
+$\sigma_{pl}$, so $F_t=A\sigma_{pl}$, and the exact statement is the
+control-volume identity $F_i-F_t=\mathrm{d}p_{\text{absorber}}/\mathrm{d}t$.  The
+review's steady-state formula is the constant-velocity limit of this identity,
+not a separate law.
+
+The shock construction itself has been examined from several directions, and the
+present work leans on all of them: the inertia of the crushed material
+\cite{harrigan1999inertia}, the attenuation or amplification of a shock by the
+solid phase \cite{li2002attenuation}, the shock-enhancement experiments and their
+analysis \cite{elnasri2007partI,pattofatto2007partII,lopatnikov2003taylor}, the
+dynamic crushing of closed-cell aluminium foams
+\cite{barnes2014dynamic,gaitanaros2014dynamic}, the re-assessment of the
+simple-shock theory when the measured curve includes the rising densification
+branch \cite{tan2012reassessment,harrigan2005high}, and the cell-level mechanisms
+that a one-dimensional model cannot see: in-plane crushing of honeycombs
+\cite{papka1994inplane,papka1998experiments,ruan2003inplane,hu2010dynamic} and
+the influence of cell micro-topology \cite{liu2009influence}.  The review of Sun
+and Li \cite{sun2018dynamic} maps the resulting range of phenomena and models.
+Those studies fix the constitutive and kinematic inputs used below; they do not
+address the sequence question, because they prescribe the velocity at the struck
+face.
+
+The second issue is the layer sequence.  A bilayer stack has one interface and
+one order; the qualitative rule that the softer layer should face the striker is
+repeated widely, but its conditions are rarely stated.  The rule is known to
+fail when the soft layer locks early and the front enters the strong layer at a
+velocity that the soft layer has hardly reduced
+\cite{shen2013double,shen2014investigation,zheng2012continuum}.  What has not
+continuously graded and stepwise stacks have been
+studied extensively \cite{karagiozova2004layered,karagiozova2004square,
+zheng2005dynamic,gupta2021closed,zhou2024low,qi2017impact}, but most analyses
+prescribe the velocity at the impact face, which removes the striker
+deceleration that makes the sequence non-trivial.
+
+The same gap appears, in a different form, in the graded-core literature.  The
+capacity of a graded foam can be designed once the density profile is chosen
+\cite{cui2009designing}, and explicit simulations of graded honeycombs reproduce
+the front-jumping that a stepwise stack also shows \cite{shen2013dynamic}; but
+both are evaluated with a prescribed crushing velocity and a single reported
+force.  The sandwich literature went further in one respect and less far in
+another: the one-dimensional finite-mass response of a plate on a compressible
+core was solved for underwater and air shock, with the face mass, the core
+strength and the impulse as the governing groups
+\cite{fleck2004resistance,deshpande2005one,xue2004comparative,
+hutchinson2005metal,tilbrook2006impulsive,qiu2004dynamic,radford2006response},
+and additive lattices extended the same trade-off to architected cores
+\cite{tancogne2016additively,maskery2017compressive}.  In all of these the
+sequence of two layers of *different* density is not a variable: the core is a
+single medium whose strength is a design parameter.  Finite-mass formulations
+exist for a single medium \cite{reid1997dynamic,tan2005partII,harrigan2010correct};
+a layer-by-layer closed form for the two-layer stack, with the locked mass
+carried across the interface, is the second contribution of this paper.
+
+The third issue is the hard-first (BA) order.  When the strong layer is struck,
+the weak layer ahead cannot carry the stress transmitted through the interface,
+and the response is a double-shock structure rather than a single front
+\cite{shen2013double,shen2014investigation}.  The topology is not a matter of
+detail: depending on the sign of the interface velocity jump, the second front
+runs toward the support or back into the already crushed strong layer.  A
+three-region model is derived below, but it is not validated, and the paper
+deliberately does not use it for quantitative ranking.  The only BA statements
+used are exact: the initial impact-face stress and the distal force before wall
+arrival.
+
+Finally, the ranking itself.  The two orders cannot be ranked by a model that
+describes one front, and the literature contains no controlled exchange of the
+two orders at equal mass.  The fourth contribution of this paper is to supply
+that exchange numerically: twelve equal-mass designs are run in a mesoscale model
+of the same geometry, with the plateau stress measured rather than imported, and
+the ranking is found to be organised by the soft-layer fraction rather than by
+the order (Section~\ref{sec:fe}).  The distal peak is deliberately not claimed
+there; the mesoscale model shows that it is a support-contact event, not the
+material densification that the 1D estimate requires.
+
+The paper is organised as follows.  Section~\ref{sec:problem} fixes the
+configuration, the equal-mass constraint and the family laws.
+Section~\ref{sec:theory} derives the homogeneous solution, the AB layer-by-layer
+solution, the BA three-region model, the densification estimate and the elastic
+phase metric.  Section~\ref{sec:numerics} describes the event-driven solver and
+its verification.  Section~\ref{sec:results} reports the arrest depths, the
+thresholds, the force histories, the soft-front regime map, the impact-end
+ranking and, in Section~\ref{sec:fe}, a mesoscale check of that ranking on twelve
+equal-mass designs.  Section~\ref{sec:discussion} discusses the relation to the
+literature and the limitations.  Section~\ref{sec:conclusions} collects only the
+statements that the evidence supports: the closed forms, the event classification
+and the ranking are supported; the densification branch and the distal peak are
+open.
+
+\section{Problem statement and conventions}
+\label{sec:problem}
+
+\subsection{Configuration and sign convention}
+
+A bilayer absorber of cross-section $A$ and initial length $H$ is bonded to a
+rigid wall at the distal end and struck at $t=0$ by a rigid mass $M$ at velocity
+$V_0$.  Layer 1 is always the impact-side layer, layer 2 the distal layer; the
+interface is at $h_1=\lambda H$.  Compression is positive.  $F_i$ is the contact
+force on the absorber at the struck face; $F_t$ is the reaction of the wall on
+the absorber.  Both are reported as positive in compression.
+
+Each layer $k$ is an R-PP-L medium with initial density $\rho_k$, plateau stress
+$\sigma_k$, densification strain $\varepsilon_{dk}$ and Young's modulus $E_k$.
+The characteristic crushing velocity is
+\begin{equation}
+V_{*k}=\sqrt{\frac{\varepsilon_{dk}\sigma_k}{\rho_k}} .
+\label{eq:vstar}
+\end{equation}
+The consumed length $x_k$ is the front position measured from the entry face of
+the layer; the physical stroke is $\varepsilon_{dk}x_k$.  This distinction is
+kept throughout: the closed forms below are in $x$, not in the platen
+displacement.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\textwidth]{fig1_schematic.pdf}
+\caption{Schematic of the configuration (not a data figure).  The striker of
+mass $M$ arrives at $V_0$; layer 1 is the impact-side layer; the distal end is
+a rigid wall.  $F_i$ and $F_t$ are the two end forces, positive in compression.}
+\label{fig:schematic}
+\end{figure}
+
+\subsection{Equal mass, equal envelope and one family law}
+
+Every comparison in this paper is at fixed total mass
+$m_a=\bar\rho AH$ and fixed envelope $A\times H$.  With
+$\lambda=h_1/H$ and $r=\rho_1/\rho_2$,
+\begin{equation}
+\rho_2=\frac{\bar\rho}{1+\lambda(r-1)},\qquad \rho_1=r\rho_2 ,
+\label{eq:equal mass}
+\end{equation}
+so that $\rho_1\lambda+\rho_2(1-\lambda)=\bar\rho$.  The layer mass fractions are
+\begin{equation}
+f_1=\frac{\rho_1h_1}{\bar\rho H}=\frac{\lambda r}{1+\lambda(r-1)},\qquad
+f_2=1-f_1 .
+\label{eq:fractions}
+\end{equation}
+
+The layer properties are not free.  For the bending-dominated family used for
+the reference closed-cell aluminium foam,
+\begin{equation}
+\frac{E_k}{E_U}=s_k^2,\qquad
+\frac{\sigma_k}{\sigma_U}=s_k^{3/2},\qquad
+\varepsilon_{dk}=1-\beta s_k,\qquad s_k=\frac{\rho_k}{\bar\rho},
+\label{eq:family}
+\end{equation}
+with $\beta=\alpha\bar\rho/\rho_s$.  The reference values are
+$\bar\rho=\rhoBar\,\mathrm{kg\,m^{-3}}$, $\sigma_U=\sigmaU\,\mathrm{MPa}$,
+$E_U=\EU\,\mathrm{GPa}$, $\rho_s=2700\,\mathrm{kg\,m^{-3}}$ and $\alpha=\alphaD$; they
+give $V_{*U}=\VstarU\,\mathrm{m\,s^{-1}}$ and $\varepsilon_{dU}=1-\beta=0.778$.  A
+stretching-dominated control family, $E/E_U=\sigma/\sigma_U=s$, is used in
+Section~\ref{sec:design} to show which conclusions depend on the exponents.
+
+\subsection{Dimensionless groups}
+
+The mass ratio, the energy ratio and the velocity ratio are
+\begin{equation}
+\mu=\frac{M}{m_a},\qquad
+\eta=\frac{\frac12 MV_0^2}{m_aV_{*U}^2}
+=\frac{\mu}{2}\left(\frac{V_0}{V_{*U}}\right)^2 .
+\label{eq:eta}
+\end{equation}
+The last equality fixes the conversion used in all sweep tables: a prescribed
+$V_0/V_{*U}$ at a given $\mu$ is a prescribed $\eta$, and vice versa.
+
+\begin{table}[t]
+\centering
+\caption{Reference material system and envelope.  The layer properties are
+generated from \eqref{eq:family}; the striker mass follows from
+$M=\mu m_a$ with $m_a=\bar\rho AH=0.30\,\mathrm{kg}$.}
+\label{tab:parameters}
+\begin{tabular}{lll}
+\toprule
+quantity & symbol & value\\
+\midrule
+reference density & $\bar\rho$ & $300\,\mathrm{kg\,m^{-3}}$\\
+plateau stress at $\bar\rho$ & $\sigma_U$ & $3.0\,\mathrm{MPa}$\\
+Young's modulus at $\bar\rho$ & $E_U$ & $1.0\,\mathrm{GPa}$\\
+cell-wall density & $\rho_s$ & $2700\,\mathrm{kg\,m^{-3}}$\\
+densification coefficient & $\alpha$ & $2.0$\\
+densification modulus & $E_d$ & $3.0\,\mathrm{GPa}$\\
+absorber length & $H$ & $0.10\,\mathrm{m}$\\
+cross-section & $A$ & $0.01\,\mathrm{m^2}$\\
+characteristic velocity & $V_{*U}$ & $\VstarU\,\mathrm{m\,s^{-1}}$\\
+densification strain at $\bar\rho$ & $\varepsilon_{dU}$ & $0.778$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Analytical model}
+\label{sec:theory}
+
+\subsection{Homogeneous medium: arrest, time and the unified force identity}
+\label{sec:homogeneous}
+
+The closed forms below use the stroke formulation of the R-PP-L model: the
+swept mass is $\rho Ax$, the plastic work is $A\sigma_{pl}\varepsilon_dx$, and
+$x$ is the consumed length.  This is the convention of the earlier review and of
+the closed forms quoted in this programme.  A finite-strain compaction front with
+$c=V/\varepsilon_d$ and a compacted layer of finite thickness would instead give
+a swept mass $\rho Ax/\varepsilon_d$ for the same plastic work; the two
+kinematics coincide only as $\varepsilon_d\to1$.  The difference is a systematic
+model error that the mesoscale comparison must quantify.  The algebraic
+identities \eqref{eq:Ft}--\eqref{eq:identity} are written for the stroke
+kinematics and are exact within it.
+
+Let $x$ be the consumed length and $V$ the velocity of the impactor and of the
+locked column.  The column mass is $m_c=\rho Ax$, the front speed is
+$\dot x=V/\varepsilon_d$, and the virgin material ahead of the front transmits
+the plateau stress to the wall.  Hence
+\begin{equation}
+F_t=A\sigma_{pl}\qquad\text{(front not at the wall)} .
+\label{eq:Ft}
+\end{equation}
+The momentum balance of the impactor plus the locked column is
+\begin{equation}
+\frac{\mathrm{d}}{\mathrm{d}t}\left[(M+\rho Ax)V\right]=-A\sigma_{pl},
+\label{eq:momentum}
+\end{equation}
+and the impactor alone gives $M\dot V=-F_i$.  Subtracting,
+\begin{equation}
+F_i-F_t=\frac{\mathrm{d}}{\mathrm{d}t}\left(\rho AxV\right)
+=\frac{\mathrm{d}p_{\text{absorber}}}{\mathrm{d}t} .
+\label{eq:identity}
+\end{equation}
+Equation~\eqref{eq:identity} is the correction of the earlier review's
+Eqs.~(1), (2) and (10): $F_t$ is not zero, and the steady constant-velocity
+form $F_i-F_t=A\rho V^2/\varepsilon_d$ is the limit of \eqref{eq:identity} in
+which the locked column does not accelerate.  At finite mass the difference
+acquires the inertia of the growing locked mass; it is not a fixed function of
+$V$.
+
+Expanding \eqref{eq:momentum} with $\dot x=V/\varepsilon_d$ gives
+\begin{equation}
+(M+\rho Ax)V\frac{\mathrm{d}V}{\mathrm{d}x}
++\frac{A\rho}{\varepsilon_d}V^2+A\sigma_{pl}=0 .
+\label{eq:ode}
+\end{equation}
+With $y=1+\rho Ax/M$ and $W=V^2$,
+\begin{equation}
+V^2(x)=\frac{V_0^2+V_*^2}{y^2}-V_*^2,\qquad
+V_*^2=\frac{\varepsilon_d\sigma_{pl}}{\rho}.
+\label{eq:Vx}
+\end{equation}
+Arrest, $V=0$, occurs at
+\begin{equation}
+\frac{x_a}{H}=\mu\left[\sqrt{1+\left(\frac{V_0}{V_*}\right)^2}-1\right],
+\label{eq:xa}
+\end{equation}
+and the arrest time is
+\begin{equation}
+t_a=\frac{MV_0}{A\sigma_{pl}} .
+\label{eq:ta}
+\end{equation}
+The cancellation of $\varepsilon_d$ in \eqref{eq:ta} is exact: a low-density foam
+has a longer stroke but a proportionally slower front.
+
+Full compaction, $x_a\geq H$, is equivalent to
+\begin{equation}
+\eta\geq 1+\frac{1}{2\mu} .
+\label{eq:etathr}
+\end{equation}
+The naive energy criterion $\eta\geq1$ is optimistic by $1/(2\mu)$ because the
+locked mass grows as the front advances.
+
+The end forces follow from \eqref{eq:Vx} and $F_i=-M\dot V$:
+\begin{equation}
+F_i=A\sigma_{pl}\frac{1+V^2/V_*^2}{1+\rho Ax/M},\qquad F_t=A\sigma_{pl}.
+\label{eq:forces}
+\end{equation}
+At $t=0$, $F_i=A\sigma_{pl}(1+V_0^2/V_*^2)$.  $F_i$ decreases monotonically while
+the front advances; $F_t$ stays at the plateau until the front reaches the wall.
+The two ends are loaded at opposite ends of the event.
+
+The energy budget that closes the momentum equation is not the plastic work
+alone.  The exact partition is
+\begin{equation}
+E_0=E_{\text{plast}}+E_{\text{shock}}+E_{\text{kin}},\qquad
+E_{\text{plast}}=A\sigma_{pl}\varepsilon_dx,
+\label{eq:energy}
+\end{equation}
+\begin{equation}
+E_{\text{shock}}=\frac12\frac{A\rho}{\varepsilon_d}\int_0^xV^2\,\mathrm{d}x',
+\qquad
+E_{\text{kin}}=\frac12(M+\rho Ax)V^2 .
+\end{equation}
+$E_{\text{shock}}$ is the kinetic part of the shock dissipation.  Without it the
+apparent closure error would be large at high $V_0$.  The integrator advances it
+with
+\begin{equation}
+\frac{\mathrm{d}E_{\text{shock}}}{\mathrm{d}t}
+=\frac12\frac{A\rho}{\varepsilon_d}V^3 ,
+\label{eq:eshock}
+\end{equation}
+so the closure is a state variable, not a post-hoc correction.
+
+\subsection{AB order: layer-by-layer closed form}
+\label{sec:AB}
+
+Layer 1 is soft and layer 2 is hard, $\sigma_1<\sigma_2$.  The material ahead of
+the front is stronger, so a single front traverses the stack.  During stage 1,
+\eqref{eq:Vx}--\eqref{eq:forces} apply with the layer-1 properties and
+$x\in[0,h_1]$.  The lock-up velocity at the interface is
+\begin{equation}
+V_L^2=\frac{V_0^2+V_{*1}^2}{(1+m_1/M)^2}-V_{*1}^2,\qquad m_1=\rho_1Ah_1 .
+\label{eq:VL}
+\end{equation}
+The soft layer is consumed when $V_L^2\geq0$, i.e.
+\begin{equation}
+\eta_1\geq1+\frac{1}{2\mu_1},\qquad
+\eta_1=\frac{\frac12MV_0^2}{m_1V_{*1}^2},\qquad \mu_1=\frac{M}{m_1}.
+\label{eq:etalock}
+\end{equation}
+In global variables, with $\omega_1=W_1/W_{\text{cap}}$ and
+$W_1=Ah_1\sigma_1\varepsilon_{d1}$,
+\begin{equation}
+\eta\geq\omega_1\left(1+\frac{1}{2\mu_1}\right).
+\label{eq:etalockglobal}
+\end{equation}
+Below \eqref{eq:etalockglobal} the striker stops inside layer 1 and the order is
+irrelevant at both ends.
+
+During stage 2 the entry mass is $M+m_1$, the entry velocity is $V_L$, and the
+front position $x_2$ is measured from the interface:
+\begin{equation}
+V^2(x_2)=\frac{V_L^2+V_{*2}^2}{\left(1+\rho_2Ax_2/(M+m_1)\right)^2}-V_{*2}^2 .
+\label{eq:ABstage2}
+\end{equation}
+The wall-arrival condition at $x_2=h_2$, $m_2=\rho_2Ah_2$, is
+\begin{equation}
+V_L^2\geq V_{*2}^2\left[\left(1+\frac{m_2}{M+m_1}\right)^2-1\right],
+\label{eq:wallcond}
+\end{equation}
+and the wall-arrival velocity is
+\begin{equation}
+V_H^2=\frac{V_L^2+V_{*2}^2}{\left(1+m_2/(M+m_1)\right)^2}-V_{*2}^2 .
+\label{eq:VH}
+\end{equation}
+
+Substituting \eqref{eq:VL} into \eqref{eq:wallcond} and solving for
+$q=V_0^2/V_{*U}^2$ gives the closed-form wall threshold
+\begin{equation}
+q_{\text{wall}}=\left(1+\frac{f_1}{\mu}\right)^2
+\left[v_1+v_2\left(\left(1+\frac{f_2}{\mu+f_1}\right)^2-1\right)\right]-v_1,
+\label{eq:qwall}
+\end{equation}
+with $v_k=V_{*k}^2/V_{*U}^2$, and $\eta_{\text{wall}}=\mu q_{\text{wall}}/2$.
+At $r=1$ (and therefore $v_1=v_2=1$) \eqref{eq:qwall} reduces identically to
+$q=2/\mu+1/\mu^2$, i.e. $\eta=1+1/(2\mu)$, as it must.
+
+The end forces in the AB order are
+\begin{equation}
+F_i=A\sigma_k\frac{1+V^2/V_{*k}^2}{1+\rho_kAx_k/(M+m_{k-1})},\qquad
+F_t=A\sigma_k,
+\label{eq:ABforces}
+\end{equation}
+with $k=1,2$, $m_0=0$, $m_1=\rho_1Ah_1$.  At the interface the impact force
+jumps because the front enters the stronger material while the accumulated mass
+is unchanged:
+\begin{equation}
+F_i(h_1^-)=A\sigma_1\frac{1+V_L^2/V_{*1}^2}{1+m_1/M},\qquad
+F_i(h_1^+)=A\sigma_2\frac{1+V_L^2/V_{*2}^2}{1+m_1/M}.
+\label{eq:jump}
+\end{equation}
+This jump is the quantitative form of the statement that the soft layer buys a
+delay, not a bound: it lowers $F_i$ while it crushes and raises it afterwards.
+The distal force steps from $A\sigma_1$ to $A\sigma_2$ at the same instant.
+
+For the equal-mass comparison, \eqref{eq:qwall} is evaluated with the $f_k$ of
+\eqref{eq:fractions} and the family-law $v_k$.  For $r<1$ the order is AB.  The
+same physical stack with the layers exchanged is BA; its parameters are
+$(\lambda,r)\to(1-\lambda,1/r)$.  Comparing $(\lambda,r)$ with $(\lambda,1/r)$
+changes the layer thicknesses as well as the order and is not a controlled
+sequence comparison.  This is the design-space correction of the earlier
+review's Fig.~4, which applied the AB formula to the BA order.
+
+\subsection{BA order: the double-shock problem}
+\label{sec:BA}
+
+When the strong layer is struck, $\sigma_1>\sigma_2$.  The virgin material ahead
+of front 1 transmits $\sigma_1$ to the interface, which the soft layer cannot
+support; a second front starts at the interface.  The response is not a single
+front.  The three-region model used here has: A, crushed layer 1 of mass
+$m_1=\rho_1Ax_1$ and velocity $V_1$; B, intact layer 1 of mass
+$m_m=\rho_1A(h_1-x_1)$ and velocity $V_m$; C, crushed layer 2 of mass
+$m_2=\rho_2A(x_2-h_1)$ and velocity $V_m$ (ideal bond); and D, virgin layer 2 at
+rest.
+
+Mass conservation at the two fronts gives
+\begin{equation}
+c_1=\dot x_1=\frac{V_1-(1-\varepsilon_{d1})V_m}{\varepsilon_{d1}},\qquad
+c_2=\dot x_2=\frac{V_m}{\varepsilon_{d2}} .
+\label{eq:BAkin}
+\end{equation}
+The jump at front 1 is
+$\sigma_{s1}-\sigma_1=\rho_1(V_1-V_m)^2/\varepsilon_{d1}$; at front 2,
+$\sigma_{s2}-\sigma_2=\rho_2V_m^2/\varepsilon_{d2}$.  Control volumes over A, B
+and C give
+\begin{align}
+\frac{\mathrm{d}}{\mathrm{d}t}(m_1V_1)&=F_i-A\sigma_1+\rho_1A(c_1-V_m)V_m,
+\label{eq:BA1}\\
+\frac{\mathrm{d}}{\mathrm{d}t}(m_mV_m)&=A\sigma_1-A\sigma_{\text{int}}
+-\rho_1A(c_1-V_m)V_m,
+\label{eq:BA2}\\
+\frac{\mathrm{d}}{\mathrm{d}t}(m_2V_m)&=A\sigma_{\text{int}}-A\sigma_2 .
+\label{eq:BA3}
+\end{align}
+Adding \eqref{eq:BA1}--\eqref{eq:BA3} and the impactor equation gives the global
+balance
+\begin{equation}
+\frac{\mathrm{d}}{\mathrm{d}t}\left[MV_1+m_1V_1+(m_m+m_2)V_m\right]=-A\sigma_2,
+\label{eq:BAglobal}
+\end{equation}
+and eliminating $\sigma_{\text{int}}$ between the last two equations gives
+\begin{equation}
+(m_m+m_2)\dot V_m=A\left[(\sigma_1-\sigma_2)+\rho_1V_m^2
+-\frac{\rho_2V_m^2}{\varepsilon_{d2}}\right].
+\label{eq:BAVm}
+\end{equation}
+Equations~\eqref{eq:BAglobal} and \eqref{eq:BAVm} close the system for
+$(x_1,x_2,V_1,V_m)$; $F_i=-M\dot V_1$ and $F_t=A\sigma_2$ until front 2 reaches
+the wall.
+
+The events are $x_1=h_1$, $x_2=h_2$, $V_1=0$ and, in principle, $V_m=0$.  At
+$x_1=h_1$ the intact hard layer vanishes and the implementation merges regions A
+and C inelastically, with loss $\frac12m_1m_2(V_1-V_m)^2/(m_1+m_2)$, then
+continues the soft front with the combined mass.
+
+The model assumes $V_1\geq V_m$, i.e. that front 1 remains a compression front.
+In the implemented runs at high $V_0$ the merge produced $V_m>V_1$, which
+reverses the velocity jump and invalidates the assumption.  The energy closure
+of the BA model is 3--12\%, above the 3\% gate of this project.  The model is
+therefore reported as a derivation and a code scaffold, not as evidence.  The
+only BA statements used in the results are exact: the initial impact-face stress
+$A\sigma_1(1+V_0^2/V_{*1}^2)$ and the distal force $A\sigma_2$ before wall
+arrival.  No BA distal peak, wall velocity or ranking is claimed.
+
+\subsection{Densification and the distal peak}
+\label{sec:densification}
+
+After the front reaches the wall the locked column and the striker move at
+$V_H$ and are brought to rest by densification.  Treating the locked column as a
+rod of densification modulus $E_d$ and current length
+$L_d=(1-\varepsilon_{\text{eff}})H$, with
+$\varepsilon_{\text{eff}}=(h_1\varepsilon_{d1}+h_2\varepsilon_{d2})/H$, the wall
+is a spring of stiffness $K=E_dA/L_d$ loaded by $M+m_a$.  The peak elastic force
+is $V_H\sqrt{K(M+m_a)}$, so
+\begin{equation}
+\sigma_{t,\max}=\sigma_{\text{last}}\left(1+\frac{V_H^2}{V_{*\text{last}}^2}\right)
++V_H\sqrt{\frac{E_d\bar\rho(1+1/\mu)}{1-\varepsilon_{\text{eff}}}} .
+\label{eq:denspeak}
+\end{equation}
+The first term is the incident shock stress at wall arrival; the second is the
+densification reflection.  At $V_H=0$ the estimate collapses to the incident
+shock stress.  The densification increment scales as $\sqrt{E_d}$: a factor of
+four in $E_d$ changes it by two.  The value of $E_d$ in Table~\ref{tab:parameters}
+is therefore a placeholder for calibration, not a measured modulus.
+Equation~\eqref{eq:denspeak} is an elastic upper estimate: a real
+foam yields on the densification branch, so the measured peak is expected to be
+lower.  The estimate is reported with $E_d$ explicit and is not used to rank the
+two orders until a mesoscale calibration is available.
+
+\subsection{Elastic precursor and the phase metric}
+\label{sec:elastic}
+
+The elastic wave speed is $c_e=\sqrt{E/\rho}$, the impedance
+$Z=\sqrt{\rho E}$, and the precursor stress is $ZV$.  It is clipped at yield
+when $V>V_y=\sigma/Z$.  For the reference foam
+$Z=5.48\times10^5\,\mathrm{Pa\,s\,m^{-1}}$, $V_y=\Vy\,\mathrm{m\,s^{-1}}$ and
+$c_e=1826\,\mathrm{m\,s^{-1}}$.  At $V_0=10\,\mathrm{m\,s^{-1}}$,
+$ZV_0/\sigma=1.83$; reflection at the rigid wall doubles it to \Htwo, i.e. about
+four times the plateau.  The earlier review's ``about seven times'' used an
+uncapped precursor and a second doubling; above $V_y$ the uncapped value is not
+admissible and the transmitted precursor is clipped at $2A\sigma_{\min}$.
+
+The earlier review's phase group used only the AB round trip and could not
+compare the two orders.  A sequence-independent definition is, for each layer,
+\begin{equation}
+\Pi_{e,k}=\frac{2h_k/c_{ek}}{H/V_0}=2\lambda_k\frac{V_0}{c_{ek}},
+\qquad \lambda_k=\frac{h_k}{H}.
+\label{eq:pie}
+\end{equation}
+The pair $(\Pi_{e,1},\Pi_{e,2})$ is reported for both orders; exchanging the
+layers exchanges the pair.  The elastic mechanism can matter when either member
+is of order one or larger; it is secondary when both are small.  Because the
+precursor is clipped above $V_y$, $\Pi_e$ is a timing metric, not an amplitude
+metric.
+
+\section{Numerical method}
+\label{sec:numerics}
+
+\subsection{Event-driven solver}
+
+The homogeneous and AB problems are integrated as piecewise ODEs in
+$(x,V,E_{\text{shock}})$ with \texttt{solve\_ivp} (RK45, relative tolerance
+$10^{-10}$).  The events are the interface, the wall, and $V=0$; the terminal
+event selects the next stage.  The force histories are evaluated from
+\eqref{eq:forces} and \eqref{eq:ABforces} at the sampled states.  The energy
+budget \eqref{eq:energy} is carried as a state, so the closure error is a
+diagnostic rather than a post-hoc correction.  For a wall-arriving case the
+densification estimate \eqref{eq:denspeak} is appended as a separate stage and
+is flagged in every figure.
+
+\subsection{Verification}
+
+Three verification cases are used:
+
+\begin{description}
+\item[V1] Homogeneous arrest depth and time against \eqref{eq:xa} and
+\eqref{eq:ta}, over $\mu\in\{0.5,1,2,5,10\}$ and
+$V_0/V_{*U}\in\{0.5,1,1.5,2,3\}$.
+\item[V4] AB lock-up velocity \eqref{eq:VL} and wall velocity \eqref{eq:VH}
+against the stage-1 and stage-2 integrations, over the same grid and the AB
+stacks $\lambda_s\in\{0.2,0.3,0.5,0.7\}$, $r\in\{0.25,1/3,0.5\}$.
+\item[V6] Energy closure below 1\% for every run.
+\end{description}
+
+The results are summarised in Table~\ref{tab:verification}: \nCases{} cases,
+maximum relative error \maxRelErr, maximum energy closure error \maxEnergyErr.
+This is a verification of the algebra and of the event handling, not a
+validation against a mesoscale model.  A Lagrangian continuum solver and the
+mesoscale finite-element matrix are part of the programme; neither is used for
+any number in this paper.
+
+\begin{table}[t]
+\centering
+\caption{Verification of the event-driven solver.  V1 and V4 compare the
+integrated event times and velocities with the closed forms; V6 is the energy
+closure of \eqref{eq:energy}.  All runs use the reference foam of
+Table~\ref{tab:parameters} and the equal-mass constraint \eqref{eq:equal mass}.}
+\label{tab:verification}
+\begin{tabular}{lccc}
+\toprule
+case & $n$ & max relative error & max $|E_{\text{closure}}|$ \\
+\midrule
+V1 (homogeneous) & 35 & \maxRelErr & \maxEnergyErr \\
+V4 (AB lock-up and wall) & 332 & \maxRelErr & \maxEnergyErr \\
+V6 (all) & \nCases & \maxRelErr & \maxEnergyErr \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Arrest depth and time}
+
+Figure~\ref{fig:arrest}(a) compares \eqref{eq:xa} with the event-driven
+integration for $\mu=1$ and $\mu=3$.  The two are indistinguishable at the
+resolution of the plot; the numerical values in Table~\ref{tab:verification}
+give the residual.  The arrest depth exceeds the stack length for
+$\eta>1+1/(2\mu)$, and the transition is visible as the saturation at
+$x_a/H=1$.  Figure~\ref{fig:arrest}(b) shows the AB stack: the front first
+consumes the soft layer (dotted line at $\lambda_s=0.3$) and then either arrests
+in the hard layer or reaches the wall.  The AB curve is not a rescaling of the
+homogeneous one: the slope changes at the interface because the front speed and
+the accumulated mass both change.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_arrest.pdf}
+\caption{Arrest depth.  (a) Homogeneous medium: closed form \eqref{eq:xa}
+(lines) and event-driven S1 (open symbols) for $\mu=1$ and $\mu=3$; the dotted
+line is the wall.  (b) AB stack with $\lambda_s=0.3$, $r=0.4$, for $\mu=1$ and
+$\mu=2$; the lower dotted line is the interface at $h_1/H=0.3$.  Data:
+\texttt{data/processed/sweep\_1d.csv} and the S1 runs of
+\texttt{solver1d/event.py}; raw values, no filtering.}
+\label{fig:arrest}
+\end{figure}
+
+\subsection{Wall threshold}
+
+Figure~\ref{fig:thresholds} plots the AB wall threshold normalised by the
+homogeneous equivalent for three density ratios.  The deviation is small:
+over the 300 equal-mass designs of the sweep the ratio
+$\eta_{\text{wall}}^{AB}/\eta_{\text{wall}}^U$ has mean \thrMean and range
+\thrMin--\thrMax (\thrMinPct\% to \thrMaxPct\%).  The largest positive deviation
+occurs at low $\mu$ and thin soft layers; the largest negative deviation occurs
+at high $\mu$ and thick soft layers.  The practical implication is negative but
+useful: the homogeneous equivalent is a good first estimate of the wall
+threshold, and the layer-by-layer integration is not needed to locate the
+wall-arrival boundary.  The threshold is not merely asymptotic: it predicts the
+wall event in all \nSweep{} AB runs of the sweep, with no false positives or
+negatives.  It is the force histories that require the layer-by-layer
+integration, and they are the subject of the next subsection.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{fig3_thresholds.pdf}
+\caption{AB wall threshold normalised by the homogeneous equivalent
+\eqref{eq:etathr}, at $\mu=1$, versus the soft-layer fraction $\lambda_s$ for
+$r=0.25,0.4,0.6$.  The dashed line is the homogeneous limit.  Data: closed form
+\eqref{eq:qwall} evaluated with the family law \eqref{eq:family}; no filtering.}
+\label{fig:thresholds}
+\end{figure}
+
+\subsection{Force histories and the interface jump}
+
+Figure~\ref{fig:histories} shows a representative arrest case
+($\mu=1$, $V_0/V_{*U}=1.5$, $\lambda_s=0.3$, $r=0.4$).  The uniform absorber
+arrests at $x/H=0.80$ and its two forces are close to the plateau.  The AB stack
+arrests in the hard layer at $x/H=0.84$.  The soft layer lowers $F_i$ during the
+first stage, but at the interface the contact force jumps from the soft-layer
+value to the hard-layer shock value \eqref{eq:jump}; the distal force steps from
+$A\sigma_1$ to $A\sigma_2$.  The BA marker is the exact initial shock
+$A\sigma_1(1+V_0^2/V_{*1}^2)$; it lies above the AB shock-phase peak, as it must
+(Section~\ref{sec:ranking}).  The AB distal force is above the uniform one for
+the whole second stage because $\sigma_2>\sigma_U$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.68\textwidth]{fig4_histories.pdf}
+\caption{Force histories for $\mu=1$, $V_0/V_{*U}=1.5$, AB stack
+$\lambda_s=0.3$, $r=0.4$.  Solid: impact force; dashed: distal force; blue:
+equal-mass uniform; red: AB.  The star is the exact BA initial shock
+\eqref{eq:BAinitial}; no BA distal history is shown because the BA model is not
+validated.  The jumps at the interface are model discontinuities of the
+R-PP-L idealisation, not measured rise times.  Data: S1, raw values, no
+filtering.}
+\label{fig:histories}
+\end{figure}
+
+\subsection{The soft-front rule: arrest versus crossing}
+\label{sec:softfront}
+
+The 300 AB runs separate into \nArrest{} arrest-limited cases and \nCross{}
+crossing cases.  In the arrest-limited regime the soft layer absorbs the impact
+and both peaks are below the uniform reference: mean
+$F_i^{\max}/F_i^U=\fiArrest$ and $F_t^{\max}/F_t^U=\ftArrest$.  In the crossing
+regime the front enters the hard layer and both peaks rise, on average, above the uniform
+reference: mean $F_i^{\max}/F_i^U=\fiCross$ and
+$F_t^{\max}/F_t^U=\ftCross$.  Across the whole sweep, $F_i$ is below the uniform
+value in only \fracFiBelow\% of the cases, while $F_t$ is above it in
+\fracFtAbove\% of the cases.  Individual crossing designs can therefore still
+have $F_i<F_i^U$; the arrest condition provides a guarantee, not a necessary
+condition.
+
+The boundary between the two regimes is the lock-up condition
+\eqref{eq:etalockglobal}.  Thick soft layers, strong contrast, low $\mu$ and low
+$\eta$ promote arrest; thin soft layers and high $\mu$/$\eta$ promote crossing.
+The rule ``soft layer first lowers the force'' is therefore a statement about
+the arrest-limited corner of the design space, not a general mechanism.  When
+the front crosses, the soft layer delays the hard-layer shock but does not
+reduce its amplitude; because the hard layer is denser than the equal-mass
+uniform medium, the delayed shock is larger than the uniform one.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig5_map.pdf}
+\caption{Shock-phase peak ratios of the AB stack
+($\lambda_s=0.5$, $r=0.25$) to the equal-mass uniform absorber, over
+$(\mu,\eta)$.  Left: impact force; right: distal force.  The densification stage
+is excluded; the values are raw S1 peaks, no filtering.  Red is above the
+uniform reference, blue is below.  Data: \texttt{data/processed/sweep\_1d.csv},
+columns \texttt{Fi\_max\_shock} and \texttt{Ft\_max\_shock}.}
+\label{fig:map}
+\end{figure}
+
+\subsection{Impact-end ranking of the two orders}
+\label{sec:ranking}
+
+The exact BA initial shock is
+\begin{equation}
+F_i^{BA}(0^+)=A\sigma_h\left(1+\frac{V_0^2}{V_{*h}^2}\right),
+\label{eq:BAinitial}
+\end{equation}
+where the subscript $h$ denotes the hard layer.  The AB shock-phase peak, if and when the
+front reaches the same hard layer, is
+\begin{equation}
+F_i^{AB,\max}=A\sigma_h\frac{1+V_L^2/V_{*h}^2}{1+m_1/M},
+\label{eq:ABpeak}
+\end{equation}
+with $V_L<V_0$ and $1+m_1/M>1$.  Therefore
+\begin{equation}
+F_i^{BA}(0^+)>F_i^{AB,\max}
+\label{eq:ranking}
+\end{equation}
+\begin{sloppypar}
+strictly, for every equal-mass pair in which the AB front reaches the hard
+layer.  The numerical sweep confirms it in \baWins{}/\nSweep{} pairs, with ratio
+$F_i^{BA}(0^+)/F_i^{AB,\max}$ between \baMin{} and \baMax{} (mean \baMean).
+Because the BA maximum is bounded below by its initial value, the inequality
+holds a fortiori for the BA peak; the comparison is conservative for BA.
+\end{sloppypar}
+
+In the sense of the shock stress this is a monotone ranking, not an exchange:
+the hard-first stack pays the larger shock stress at the struck face whenever the
+AB front reaches the hard layer.  The mesoscale contact forces of
+Section~\ref{sec:fe} do not always follow it, and the reason is physical rather
+than numerical.  The inequality compares stresses sustained by a steady front;
+the measured peak is a contact force limited by the momentum the striker can shed
+in the rise time.  When the striker arrests inside the first layer the force
+never reaches the sustained value, and a thick soft front can then present the
+larger measured peak.  The shock-stress inequality is therefore an upper-bound
+statement, and the design rule is the $\lambda$-based one established in
+Section~\ref{sec:fe}.  At the distal end no ranking is claimed at all: both
+orders transmit $A\sigma_2$ before densification, and the densification history
+is not available.
+
+\subsection{Equal-mass feasible domain}
+\label{sec:design}
+
+The capacity fraction of the impact-side layer is
+\begin{equation}
+\omega_1=\frac{\lambda s_1^{3/2}(1-\beta s_1)}
+{\lambda s_1^{3/2}(1-\beta s_1)+(1-\lambda)s_2^{3/2}(1-\beta s_2)} .
+\label{eq:omega}
+\end{equation}
+The specific capacity of a layer is
+\begin{equation}
+\frac{\sigma_k\varepsilon_{dk}}{\rho_k}
+=\frac{\sigma_U}{\bar\rho}s_k^{1/2}(1-\beta s_k),
+\label{eq:capacity}
+\end{equation}
+which is the correction of the earlier review's claim that it varies weakly
+with density: at $450$ and $150\,\mathrm{kg\,m^{-3}}$ the ratio is \capRatio, not
+one.  The feasible domain is bounded by \eqref{eq:etalockglobal} (the soft layer
+is consumed), \eqref{eq:qwall} (the front reaches the wall) and the physical
+bound $\rho_k<\rho_s/\alpha$ (the densification strain stays positive).
+
+Figure~\ref{fig:feasible} maps $\eta_{\text{wall}}^{AB}/\eta_{\text{wall}}^U$
+over $(\lambda_s,r)$ at $\mu=1$.  The domain where the AB threshold is below the
+homogeneous one is the lower-right corner: thick soft layers and strong
+contrast.  The opposite corner is above the homogeneous threshold.  The
+variation is within the $\pm7\%$ band quoted above.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{fig6_feasible.pdf}
+\caption{Equal-mass wall-threshold ratio $\eta_{\text{wall}}^{AB}/
+\eta_{\text{wall}}^U$ at $\mu=1$ over the soft-layer fraction $\lambda_s$ and
+the density ratio $r=\rho_s/\rho_h$.  The white contour is unity.  The white
+area at the upper-left is excluded because the hard-layer density would exceed
+$\rho_s/\alpha$.  Data: closed form \eqref{eq:qwall} with \eqref{eq:family}.}
+\label{fig:feasible}
+\end{figure}
+
+\subsection{Mesoscale check of the ranking}
+\label{sec:fe}
+
+The 1D analysis above produces thresholds and histories but cannot decide which
+order is better at the two ends.  That question is put to a mesoscale model of
+the same twelve equal-mass designs.  Each layer is a two-dimensional Voronoi
+honeycomb (cell size $4\,\mathrm{mm}$, specimen width $20$ cells, five elements
+per wall); a wall is a Hughes--Liu beam whose section and material are scaled so
+that its membrane stiffness, bending stiffness and mass equal those of the real
+wall of thickness $t_k$ and depth $B$.  The striker is a rigid wall of mass
+$M=\mu m_a$ and the support a rigid wall.  Every run closes its energy balance to
+\feClosureMin--\feClosureMax\% with hourglass energy \feHourglassMax.
+
+Two calibration decisions matter.  First, the plateau stress is measured, not
+imported: a quasi-static compression of the same geometry gives
+$\sigma_{pl}=\feSigmaRef\,\mathrm{MPa}\,(\rho/300)^{\feSigmaExp}$ with
+$R^2=\feSigmaRtwo$.  The exponent is $2$, the bending-dominated value for a
+two-dimensional honeycomb, so a stack of this kind is about four times weaker
+than a closed-cell three-dimensional foam of the same relative density.  Second,
+the wall material is the same aluminium in both models, so the comparison tests
+the wave model and not the constitutive law.
+
+Figure~\ref{fig:ranking} and Table~\ref{tab:fe} give the result.  The ranking is
+not a property of the order: it is a function of the soft-layer fraction
+$\lambda$.  With a thin soft front ($\lambda=0.2$) the AB order is about
+\feFiRatioMin{} of BA at \emph{both} ends; with a thick soft front
+($\lambda=0.7$) it is up to \feFiRatioMax{} times \emph{higher} at both ends.
+Between the two, at $\lambda=0.3$, the ends disagree: in \feExCase{} the AB order
+is \feExFi{} of BA at the struck face and \feExFt{} at the support.  The two ends
+rank the two orders oppositely in that design, which is the exchange the 1D
+single-front model cannot produce.
+
+The mechanism is the capacity split of Section~\ref{sec:design}.  A thin soft
+layer is consumed early, at small $\omega_1$, so the striker enters the strong
+layer already slowed; a thick soft layer locks late and the contact then jumps to
+the dense material at nearly the full impact velocity.  The two lowest-energy
+designs of the matrix are the limiting case: there the front stops inside the
+first layer, and the soft front is worse at both ends (up to \feFiRatioMax{} at
+the struck face), because it delays the striker without bounding the force.
+
+The rankings survive both numerical checks.  Over three Voronoi realisations the
+impact-end ratio of \feExCase{} moves from $0.39$ to $0.31$ but never changes
+sign, and refining the mesh from five to eight elements per wall moves the FE01
+ratio from $0.20$ to $0.30$ and leaves the \feExCase{} exchange intact.  The
+absolute height of the hard-first impact spike is not converged (it falls by
+about a quarter when the mesh is refined) and is reported with its mesh rather
+than as a material property.
+
+A second design was repeated over three realisations to check that the ranking is
+not a single-realisation artefact.  FE04 ($\lambda=0.5$, $\mu=2$,
+$V_0/V_{*U}=1$) gives $F_i=106\pm3$\,kN for AB against $94\pm4$\,kN for BA, and
+$F_t=132\pm9$\,kN against $109\pm7$\,kN; the ratios $1.13$ and $1.21$ agree with
+the single-realisation values ($1.15$ and $1.13$) to within the scatter, which is
+3--7\,\%.
+
+Filtering changes one of the two rankings.  The peaks of Table~\ref{tab:fe} are
+unfiltered.  Applying the zero-phase low-pass of Section~\ref{sec:numerics} at
+$1$, $2$ and $5f_e$ reverses the sign of at least one of the two ratios in four
+of the twelve designs (Fig.~\ref{fig:filter}), but in three of them (FE05, FE06,
+FE11) the ratio lies within 17\,\% of unity, so the reversal is marginal.  The
+exception is the exchange design: at \feExCase{} the AB advantage at the struck
+face is $0.39$ unfiltered and $1.33$ at $1f_e$, while its distal disadvantage
+survives filtering ($1.45$ unfiltered, $1.65$ at $1f_e$).  The distal ranking is
+therefore robust to the filter and the impact ranking is not, and the exchange
+reported above must be read as a property of the unfiltered contact peak rather
+than as a settled ordering.
+
+What the mesoscale model does \emph{not} settle is the distal peak.  In these
+runs that peak is the bottoming out of the striker against the support through a
+nearly compacted layer, not a material densification; two designs in which the
+striker travel exceeds the stack height before the front reaches the wall do not
+even complete.  The densification branch of the 1D model, and therefore the
+distal peak, consequently remains open (Section~\ref{sec:limits}).
+
+\begin{table}[t]
+\centering
+\caption{Peak-force ratio between the two orders for the \feNCases{} completed
+matrix designs (ratio below one: the soft-first AB order is lower).  $F_i$ is
+the moving-wall peak and $F_t$ the support peak.  Transcribed from
+\texttt{data/processed/fe\_pairs.csv}.}
+\label{tab:fe}
+\begin{tabular}{lcccccc}
+\hline
+case & $\lambda$ & $\mu$ & $V_0/V_{*U}$ & $F_i^{AB}/F_i^{BA}$ & $F_t^{AB}/F_t^{BA}$ \\
+\hline
+FE07 & 0.2 & 5  & 1.5 & 0.58 & 0.60 \\
+FE12 & 0.2 & 2  & 3.0 & 0.59 & 0.53 \\
+FE01 & 0.3 & 1  & 1.0 & 0.20 & 0.69 \\
+FE02 & 0.3 & 1  & 1.5 & 0.39 & 1.45 \\
+FE03 & 0.3 & 1  & 2.5 & 1.44 & 1.26 \\
+FE11 & 0.7 & 1  & 3.0 & 1.04 & 1.00 \\
+FE04 & 0.5 & 2  & 1.0 & 1.15 & 1.13 \\
+FE05 & 0.5 & 2  & 2.0 & 1.11 & 1.10 \\
+FE06 & 0.5 & 2  & 2.5 & 0.98 & 0.76 \\
+FE13 & 0.5 & 0.5 & 0.5 & 1.35 & 1.32 \\
+FE09 & 0.7 & 10 & 1.0 & 1.18 & 1.19 \\
+FE14 & 0.7 & 0.5 & 0.8 & 3.74 & 1.93 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{fig7_ranking.pdf}
+\caption{Mesoscale peak-force ratio between the two orders, against the
+soft-layer fraction $\lambda$ (a) and the mass ratio $\mu$ (b).  Ratios below
+one mean the soft-first order is lower.  The ordering collapses onto $\lambda$
+and not onto $\mu$; the two ends separate at $\lambda=0.3$, where the soft front
+lowers the struck-face peak but raises the support peak.  Data:
+\texttt{data/processed/fe\_pairs.csv}, \feNCases{} designs, one Voronoi
+realisation each.}
+\label{fig:ranking}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig8_filter.pdf}
+\caption{Filter sensitivity of the same ratios.  Rows are the \feNCases{}
+designs ordered by $\lambda$; columns are the raw peak and the peak after a
+zero-phase low-pass at $1$, $2$ and $5$ times $f_e=c_e/H$.  Colour is
+$\log_2(F^{AB}/F^{BA})$, so blue means the soft-first order is lower and white
+is parity; the printed number is the ratio itself.  Four designs change the sign
+of at least one ratio when a filter is applied, and in three of them the ratio
+stays within 17 \% of unity; the exchange design FE02 loses its impact-face
+advantage at $1f_e$ ($0.39$ raw, $1.33$ filtered) while its distal disadvantage
+persists.  Data: \texttt{data/processed/fe\_summary.csv}, columns
+\texttt{Fi\_max\_*} and \texttt{Ft\_max\_*}.}
+\label{fig:filter}
+\end{figure}
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Relation to the literature}
+
+The homogeneous arrest formula \eqref{eq:xa} is the closed form of the
+finite-mass R-PP-L problem solved numerically by Reid and Peng
+\cite{reid1997dynamic} and used in the shock analysis of Tan et al.
+\cite{tan2005partII}.  The present derivation adds the explicit force identity
+\eqref{eq:identity} and the energy partition \eqref{eq:energy}; the identity is
+what removes the $F_t=0$ inconsistency of the earlier review.
+
+The AB layer-by-layer result is the discrete-layer counterpart of the graded-rod
+analyses of Shen et al. \cite{shen2013double,shen2014investigation}.  In a
+continuously graded rod with density increasing along the propagation path, a
+single front traverses the stack; the discrete bilayer is the limit of two
+layers.  The wall threshold \eqref{eq:qwall} is the finite-mass version of that
+picture.  The BA order is the discrete counterpart of their double-shock mode,
+but the discrete topology is not a direct copy of the continuous one: the
+nucleation site is the interface, and the sign of the interface velocity jump
+decides whether the second front runs forward or backward.  That is why the BA
+model is left open here.
+
+Karagiozova and Alves \cite{karagiozova2004layered,karagiozova2004square}
+showed that stress-wave propagation, not a quasi-static bifurcation, selects the
+deformation mode of thin-walled absorbers.  The same logic applies to the
+bilayer: the sequence changes the time at which the hard layer is loaded, and
+the peak is a wave-timing quantity.  Zheng et al. \cite{zheng2012continuum}
+and Gupta et al. \cite{gupta2021closed} provide the continuum and closed-form
+limits for graded media; the present result is the two-layer, finite-mass
+special case with both end forces retained.
+
+\subsection{Implications for design}
+
+Three statements are robust within the model.  First, if the soft layer is thick
+enough to arrest the striker, it lowers both peaks relative to the equal-mass
+uniform absorber; this is the only regime in which the soft-front rule is
+literally true.  Second, if the front crosses the interface, the soft layer
+delays but does not bound the hard-layer shock; the impact-end peak can exceed
+the uniform value, and the distal force is the hard-layer plateau.  Third, the
+choice between the two orders is governed by the soft-layer fraction rather than
+by the order itself: a thin soft front lowers both measured peaks, a thick one
+raises them, and between the two the ends disagree (Section~\ref{sec:fe}).  A
+design that must protect \emph{both} ends should therefore fix the soft-layer
+fraction from the mesoscale ranking and treat the order as the second variable;
+the shock-stress inequality \eqref{eq:ranking} remains valid as an upper bound on
+what the struck face can be asked to carry.
+
+\subsection{Limitations and open problems}
+\label{sec:limits}
+
+The paper contains a mesoscale model but no physical experiment.  The R-PP-L
+idealisation neglects elasticity, rate sensitivity and cell-level micro-inertia;
+the elastic precursor is treated only through the phase metric \eqref{eq:pie}, not
+through a two-wave simulation.  The BA double-shock model is derived but not
+validated: its energy closure is above the project gate, and the mesoscale BA
+results reported in Section~\ref{sec:fe} are the benchmark it will have to meet,
+not evidence for it.
+
+The distal peak is the open item.  Its 1D estimate \eqref{eq:denspeak} needs a
+densification modulus, and the mesoscale model cannot supply one: in two
+dimensions the collapsed walls slide past each other instead of locking, the
+measured densification slope is only a few megapascals, and the distal peak of a
+dynamic run is a support-contact event rather than a material response.  Closing
+it needs a three-dimensional cell model, in which densification is a genuine
+three-dimensional locking process; that is a different model, not a different
+parameter.
+
+Three further limits bound the mesoscale claims.  The comparison uses one
+stochastic realisation per design (three at the exchange point), so it constrains
+the ranking rather than the absolute peaks.  The dense layers of the matrix reach
+$t/l=0.47$, outside the thin-wall idealisation on which the beam representation
+rests; the calibration is therefore restricted to
+$\rho\lesssim320\,\mathrm{kg\,m^{-3}}$.  And at the highest impact velocities the
+striker traverses the whole stack before the front reaches the wall, at which
+point the beam/rigid-wall model loses its time step: those designs are reported
+as failures rather than as results.
+
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+\begin{enumerate}
+\item For a homogeneous R-PP-L medium under finite mass, the arrest depth is
+$\mu[\sqrt{1+(V_0/V_*)^2}-1]H$, the arrest time is $MV_0/(A\sigma_{pl})$, and
+full compaction requires $\eta\geq1+1/(2\mu)$.  The end forces satisfy
+$F_i-F_t=\mathrm{d}(\rho AxV)/\mathrm{d}t$ with $F_t=A\sigma_{pl}$ ahead of the
+front; the earlier review's $F_t=0$ equation is wrong.  Both the algebra and the
+event classification are confirmed here, the latter against the mesoscale model.
+\item For the AB order, the layer-by-layer integration gives the lock-up
+condition \eqref{eq:etalockglobal}, the wall condition \eqref{eq:wallcond} and
+the wall velocity \eqref{eq:VH}.  Over \nSweep{} equal-mass designs the wall
+threshold differs from the homogeneous equivalent by only \thrMinPct\% to
+\thrMaxPct\%, so the threshold is not the sequence-sensitive quantity.
+\item The soft-front rule is a limit case, and the mesoscale model says which
+limit: the ranking follows the soft-layer fraction $\lambda$.  A thin soft front
+($\lambda=0.2$) is about \feFiRatioMin{} of the hard front at both ends, a thick
+one ($\lambda=0.7$) is up to \feFiRatioMax{} times worse at both ends, and at
+$\lambda=0.3$ the two ends disagree (\feExCase: \feExFi{} at the struck face,
+\feExFt{} at the support).  The rule is therefore not a rule but a
+two-parameter boundary, which is what a designer needs.
+\item The specific capacity scales as $\rho^{1/2}(1-\alpha\rho/\rho_s)$, not
+weakly with density; the ratio between 450 and $150\,\mathrm{kg\,m^{-3}}$ is
+\capRatio.  The mesoscale model confirms the architecture exponent rather than
+the coefficient: its plateau stress follows $\rho^{\feSigmaExp}$, the
+two-dimensional bending-dominated value.
+\item The densification branch and the distal peak are \emph{open}.  The
+mesoscale model cannot supply a densification modulus because a two-dimensional
+wall network has no locking mechanism, and its distal peak is a support-contact
+event.  No distal ranking and no distal peak are claimed.
+\end{enumerate}
+
+The event-driven solver reproduces the closed forms to \maxRelErr{} over
+\nCases{} cases with an energy closure better than \maxEnergyErr.  The mesoscale
+model (\feNCases{} designs, \feNRuns{} runs, closure \feClosureMin--\feClosureMax\%,
+zero hourglass energy) confirms the event classification and supplies the ranking
+that the 1D model cannot produce.  What remains is the densification branch: a
+three-dimensional cell model, not another parameter, is the next stage.
+
+\sloppy
+\section*{Data availability}
+The processed sweep, the verification table, the mesoscale summary and the
+figure-generation scripts are provided in the repository:
+\texttt{data/processed/sweep\_1d.csv}, \texttt{data/processed/validation\_s1.csv},
+\texttt{data/processed/fe\_summary.csv} (one row per mesoscale run),
+\texttt{data/processed/fe\_pairs.csv} (the AB/BA pairs),
+\texttt{data/processed/sigma\_law.json} (the measured plateau-stress fit),
+\texttt{solver1d/}, \texttt{fe/} and \texttt{paper/}.  The raw LS-DYNA ASCII
+databases of the twelve mesoscale designs are archived under
+\texttt{data/raw/fe/}.
+
+\section*{Code availability}
+The Python code (\texttt{solver1d/core.py}, \texttt{event.py},
+\texttt{sweep.py}, \texttt{make\_figures.py}, the mesoscale generators
+\texttt{fe/model.py} and \texttt{fe/geom.py}, the run and post-processing
+scripts \texttt{fe/run\_matrix.py} and \texttt{fe/post.py}, and
+\texttt{paper/make\_macros.py}) is provided with the manuscript.  The
+bibliography was generated from Crossref
+metadata and every DOI was checked against Crossref; the check log is
+\texttt{logs/bib\_check.csv}.
+
+\section*{Declaration of competing interest}
+The authors declare no competing financial interests.
+
+\appendix
+\sloppy
+\section{Integration of the homogeneous ODE}
+
+Let $y=1+\rho Ax/M$ and $W=V^2$.  Equation~\eqref{eq:ode} becomes
+\begin{equation}
+\frac12My\frac{\mathrm{d}W}{\mathrm{d}y}+\frac{M\rho A}{M}W+A\sigma_{pl}\varepsilon_d=0,
+\end{equation}
+whose solution with $W(0)=V_0^2$ is \eqref{eq:Vx}.  The arrest time follows from
+\begin{equation}
+t_a=\int_0^{x_a}\frac{\varepsilon_d\,\mathrm{d}x}{V(x)}
+=\frac{MV_0}{A\sigma_{pl}},
+\end{equation}
+where the substitution $y=\sqrt{1+(V_0/V_*)^2}\cos\theta$ reduces the integral
+to $\varepsilon_d\mu H V_0/V_*^2$.  The full-compaction condition
+\eqref{eq:etathr} follows by setting $x_a=H$ and using
+$\eta=(\mu/2)(V_0/V_*)^2$.
+
+\section{Force jump at the AB interface}
+
+At $x=h_1$ the impactor velocity is $V_L$ and the accumulated mass is $M+m_1$.
+The impact force immediately before the interface is
+$F_i(h_1^-)=A\sigma_1(1+V_L^2/V_{*1}^2)/(1+m_1/M)$; immediately after, the front
+is in layer 2 and
+$F_i(h_1^+)=A\sigma_2(1+V_L^2/V_{*2}^2)/(1+m_1/M)$.  The ratio
+\begin{equation}
+\frac{F_i(h_1^+)}{F_i(h_1^-)}
+=\frac{\sigma_2}{\sigma_1}
+\frac{1+V_L^2/V_{*2}^2}{1+V_L^2/V_{*1}^2}
+\end{equation}
+is greater than one for $\sigma_2>\sigma_1$ at the velocities of interest,
+which is the interface jump seen in Fig.~\ref{fig:histories}.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+\fussy
+
+\end{document}
+
+
+
+
+

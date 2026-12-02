@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the manuscript below."
+title: "Crush-wave arrest and dual-end forces in bilayer cellular absorbers under finite-mass impact"
+authors:
+  - family-names: Wei
+    given-names: Qingsong
+  - family-names: Dong
+    given-names: Yuhao
+  - family-names: Zhu
+    given-names: Lvtao
+  - family-names: Wang
+    given-names: Mingling
+  - family-names: Poh
+    given-names: Leong Hien
+year: 2026
+license: MIT
+type: software

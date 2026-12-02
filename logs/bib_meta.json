@@ -1,0 +1,146 @@
+[
+  {
+    "key": "reid1997dynamic",
+    "doi": "10.1016/S0734-743X(97)00016-X",
+    "title": "Dynamic uniaxial crushing of wood",
+    "year": 1997
+  },
+  {
+    "key": "tan2005partI",
+    "doi": "10.1016/j.jmps.2005.05.007",
+    "title": "Dynamic compressive strength properties of aluminium foams. Part I—experimental data and observations",
+    "year": 2005
+  },
+  {
+    "key": "tan2005partII",
+    "doi": "10.1016/j.jmps.2005.05.003",
+    "title": "Dynamic compressive strength properties of aluminium foams. Part II—‘shock’ theory and comparison with experimental data and numerical models",
+    "year": 2005
+  },
+  {
+    "key": "harrigan2010correct",
+    "doi": "10.1016/j.ijimpeng.2009.03.011",
+    "title": "The correct analysis of shocks in a cellular material",
+    "year": 2010
+  },
+  {
+    "key": "shen2013double",
+    "doi": "10.1016/j.ijsolstr.2012.09.021",
+    "title": "Double shock mode in graded cellular rod under impact",
+    "year": 2013
+  },
+  {
+    "key": "shen2014investigation",
+    "doi": "10.1016/j.ijimpeng.2014.02.015",
+    "title": "Investigation into the behavior of a graded cellular rod under impact",
+    "year": 2014
+  },
+  {
+    "key": "zheng2012continuum",
+    "doi": "10.1016/j.ijimpeng.2011.09.009",
+    "title": "Dynamic crushing of cellular materials: Continuum-based wave models for the transitional and shock modes",
+    "year": 2012
+  },
+  {
+    "key": "zheng2005dynamic",
+    "doi": "10.1016/j.ijimpeng.2005.05.007",
+    "title": "Dynamic crushing of 2D cellular structures: A finite element study",
+    "year": 2005
+  },
+  {
+    "key": "gupta2021closed",
+    "doi": "10.1016/j.taml.2021.100288",
+    "title": "Closed-form solution for shock wave propagation in density-graded cellular material under impact",
+    "year": 2021
+  },
+  {
+    "key": "karagiozova2004layered",
+    "doi": "10.1016/j.ijsolstr.2003.10.006",
+    "title": "Transition from progressive buckling to global bending of circular shells under axial impact––Part II: Theoretical analysis",
+    "year": 2004
+  },
+  {
+    "key": "karagiozova2004square",
+    "doi": "10.1016/S0734-743X(03)00061-7",
+    "title": "Dynamic buckling of elastic–plastic square tubes under axial impact—I: stress wave propagation phenomenon",
+    "year": 2004
+  },
+  {
+    "key": "gibson1997cellular",
+    "doi": "10.1017/CBO9781139878326",
+    "title": "Cellular Solids",
+    "year": 1997
+  },
+  {
+    "key": "deshpande2000isotropic",
+    "doi": "10.1016/S0022-5096(99)00082-4",
+    "title": "Isotropic constitutive models for metallic foams",
+    "year": 2000
+  },
+  {
+    "key": "lopatnikov2003taylor",
+    "doi": "10.1016/S0263-8223(03)00039-4",
+    "title": "Dynamics of metal foam deformation during Taylor cylinder–Hopkinson bar impact experiment",
+    "year": 2003
+  },
+  {
+    "key": "elnasri2007partI",
+    "doi": "10.1016/j.jmps.2007.04.005",
+    "title": "Shock enhancement of cellular structures under impact loading: Part I Experiments",
+    "year": 2007
+  },
+  {
+    "key": "pattofatto2007partII",
+    "doi": "10.1016/j.jmps.2007.04.004",
+    "title": "Shock enhancement of cellular structures under impact loading: Part II analysis",
+    "year": 2007
+  },
+  {
+    "key": "sun2018dynamic",
+    "doi": "10.1016/j.ijimpeng.2017.10.006",
+    "title": "Dynamic compressive behaviour of cellular materials: A review of phenomenon, mechanism and modelling",
+    "year": 2018
+  },
+  {
+    "key": "barnes2014dynamic",
+    "doi": "10.1016/j.ijsolstr.2013.11.019",
+    "title": "Dynamic crushing of aluminum foams: Part I – Experiments",
+    "year": 2014
+  },
+  {
+    "key": "gaitanaros2014dynamic",
+    "doi": "10.1016/j.ijsolstr.2013.11.020",
+    "title": "Dynamic crushing of aluminum foams: Part II – Analysis",
+    "year": 2014
+  },
+  {
+    "key": "zhou2024low",
+    "doi": "10.1016/j.ijimpeng.2023.104808",
+    "title": "Low-velocity impact response of sandwich panels with layered-gradient metal foam cores",
+    "year": 2024
+  },
+  {
+    "key": "qi2017impact",
+    "doi": "10.1016/j.compstruct.2017.08.020",
+    "title": "Impact and close-in blast response of auxetic honeycomb-cored sandwich panels: Experimental tests and numerical simulations",
+    "year": 2017
+  },
+  {
+    "key": "papka1994inplane",
+    "doi": "10.1016/0022-5096(94)90085-X",
+    "title": "In-plane compressive response and crushing of honeycomb",
+    "year": 1994
+  },
+  {
+    "key": "ruan2003inplane",
+    "doi": "10.1016/S0734-743X(02)00056-8",
+    "title": "In-plane dynamic crushing of honeycombs—a finite element study",
+    "year": 2003
+  },
+  {
+    "key": "hu2010dynamic",
+    "doi": "10.1016/j.ijimpeng.2009.12.001",
+    "title": "Dynamic crushing strength of hexagonal honeycombs",
+    "year": 2010
+  }
+]

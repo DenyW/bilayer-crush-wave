@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+fe/runs/
+fe/smoke/
+tools/
+*.d3plot*
+*.d3dump*
+d3hsp
+messag

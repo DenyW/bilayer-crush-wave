@@ -1,0 +1,1027 @@
+ FE10 BA seed1 D/d=20 rho1=517.2 rho2=206.9                              
+                    ls-dyna smp d R13.0_365_f8a97bda2a  date 08/10/2021
+
+
+ dt of cycle       1 is controlled by beam            1857 of part         1
+
+ time...........................   0.00000E+00
+ time step......................   7.74736E-08
+ kinetic energy.................   4.50000E+04
+ internal energy................   2.00000E-20
+ stonewall energy...............   0.00000E+00 wall#    1
+ stonewall energy...............   0.00000E+00 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.50000E+04
+ total energy / initial energy..   1.00000E+00
+ energy ratio w/o eroded energy.   1.00000E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............  -1.57458E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle     244 is controlled by beam            3287 of part         2
+
+ time...........................   1.49389E-05
+ time step......................   6.16326E-08
+ kinetic energy.................   4.48898E+04
+ internal energy................   8.63363E+01
+ stonewall energy...............   2.35532E+01 wall#    1
+ stonewall energy...............   4.52971E-14 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.49996E+04
+ total energy / initial energy..   9.99993E-01
+ energy ratio w/o eroded energy.   9.99993E-01
+ global x velocity..............  -2.28631E-03
+ global y velocity..............  -1.57459E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle     484 is controlled by beam            3289 of part         2
+
+ time...........................   2.99591E-05
+ time step......................   6.27216E-08
+ kinetic energy.................   4.47945E+04
+ internal energy................   1.61380E+02
+ stonewall energy...............   4.36569E+01 wall#    1
+ stonewall energy...............   4.52971E-14 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.49996E+04
+ total energy / initial energy..   9.99991E-01
+ energy ratio w/o eroded energy.   9.99991E-01
+ global x velocity..............   5.84310E-03
+ global y velocity..............  -1.57460E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle     721 is controlled by beam            3289 of part         2
+
+ time...........................   4.49713E-05
+ time step......................   6.42624E-08
+ kinetic energy.................   4.47143E+04
+ internal energy................   2.25062E+02
+ stonewall energy...............   5.95067E+01 wall#    1
+ stonewall energy...............  -2.10498E-13 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.49989E+04
+ total energy / initial energy..   9.99976E-01
+ energy ratio w/o eroded energy.   9.99976E-01
+ global x velocity..............   8.51105E-03
+ global y velocity..............  -1.57461E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle     958 is controlled by beam            5478 of part         2
+
+ time...........................   5.99743E-05
+ time step......................   6.28043E-08
+ kinetic energy.................   4.46140E+04
+ internal energy................   3.09204E+02
+ stonewall energy...............   7.60284E+01 wall#    1
+ stonewall energy...............  -1.11999E-12 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.49992E+04
+ total energy / initial energy..   9.99983E-01
+ energy ratio w/o eroded energy.   9.99983E-01
+ global x velocity..............   1.21619E-03
+ global y velocity..............  -1.57461E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    1193 is controlled by beam            4920 of part         2
+
+ time...........................   7.49792E-05
+ time step......................   6.46098E-08
+ kinetic energy.................   4.45376E+04
+ internal energy................   3.76236E+02
+ stonewall energy...............   8.55764E+01 wall#    1
+ stonewall energy...............  -1.00631E-12 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.49994E+04
+ total energy / initial energy..   9.99988E-01
+ energy ratio w/o eroded energy.   9.99988E-01
+ global x velocity..............   1.72008E-03
+ global y velocity..............  -1.57462E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    1434 is controlled by beam            5757 of part         2
+
+ time...........................   8.99965E-05
+ time step......................   6.21216E-08
+ kinetic energy.................   4.44425E+04
+ internal energy................   4.58747E+02
+ stonewall energy...............   9.81028E+01 wall#    1
+ stonewall energy...............  -9.68114E-14 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.49994E+04
+ total energy / initial energy..   9.99987E-01
+ energy ratio w/o eroded energy.   9.99987E-01
+ global x velocity..............   5.90301E-03
+ global y velocity..............  -1.57463E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    1667 is controlled by beam            4920 of part         2
+
+ time...........................   1.04956E-04
+ time step......................   6.46044E-08
+ kinetic energy.................   4.43745E+04
+ internal energy................   5.17226E+02
+ stonewall energy...............   1.07680E+02 wall#    1
+ stonewall energy...............  -9.68114E-14 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.49994E+04
+ total energy / initial energy..   9.99987E-01
+ energy ratio w/o eroded energy.   9.99987E-01
+ global x velocity..............   4.42549E-03
+ global y velocity..............  -1.57463E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    1900 is controlled by beam            4920 of part         2
+
+ time...........................   1.19950E-04
+ time step......................   6.46071E-08
+ kinetic energy.................   4.42888E+04
+ internal energy................   5.91369E+02
+ stonewall energy...............   1.19014E+02 wall#    1
+ stonewall energy...............   9.26370E-13 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.49992E+04
+ total energy / initial energy..   9.99982E-01
+ energy ratio w/o eroded energy.   9.99982E-01
+ global x velocity..............   6.35621E-03
+ global y velocity..............  -1.57464E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    2137 is controlled by beam            4024 of part         2
+
+ time...........................   1.34968E-04
+ time step......................   6.24900E-08
+ kinetic energy.................   4.42100E+04
+ internal energy................   6.59844E+02
+ stonewall energy...............   1.29461E+02 wall#    1
+ stonewall energy...............   5.85310E-13 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.49993E+04
+ total energy / initial energy..   9.99985E-01
+ energy ratio w/o eroded energy.   9.99985E-01
+ global x velocity..............   6.74245E-03
+ global y velocity..............  -1.57464E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    2369 is controlled by beam            4920 of part         2
+
+ time...........................   1.49947E-04
+ time step......................   6.46062E-08
+ kinetic energy.................   4.41078E+04
+ internal energy................   7.47702E+02
+ stonewall energy...............   1.43746E+02 wall#    1
+ stonewall energy...............   1.38112E-12 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.49992E+04
+ total energy / initial energy..   9.99984E-01
+ energy ratio w/o eroded energy.   9.99984E-01
+ global x velocity..............  -9.12036E-03
+ global y velocity..............  -1.57465E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    2601 is controlled by beam            4920 of part         2
+
+ time...........................   1.64936E-04
+ time step......................   6.46082E-08
+ kinetic energy.................   4.40393E+04
+ internal energy................   8.07152E+02
+ stonewall energy...............   1.52636E+02 wall#    1
+ stonewall energy...............   1.04006E-12 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.49991E+04
+ total energy / initial energy..   9.99982E-01
+ energy ratio w/o eroded energy.   9.99982E-01
+ global x velocity..............  -1.40662E-02
+ global y velocity..............  -1.57465E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    2834 is controlled by beam            4920 of part         2
+
+ time...........................   1.79989E-04
+ time step......................   6.46074E-08
+ kinetic energy.................   4.39582E+04
+ internal energy................   8.78287E+02
+ stonewall energy...............   1.62701E+02 wall#    1
+ stonewall energy...............   1.26743E-12 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.49992E+04
+ total energy / initial energy..   9.99983E-01
+ energy ratio w/o eroded energy.   9.99983E-01
+ global x velocity..............  -1.07544E-02
+ global y velocity..............  -1.57466E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    3066 is controlled by beam            4920 of part         2
+
+ time...........................   1.94978E-04
+ time step......................   6.46060E-08
+ kinetic energy.................   4.38793E+04
+ internal energy................   9.46024E+02
+ stonewall energy...............   1.74122E+02 wall#    1
+ stonewall energy...............   1.30562E-13 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.49995E+04
+ total energy / initial energy..   9.99989E-01
+ energy ratio w/o eroded energy.   9.99989E-01
+ global x velocity..............  -1.67209E-02
+ global y velocity..............  -1.57467E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    3298 is controlled by beam            4920 of part         2
+
+ time...........................   2.09967E-04
+ time step......................   6.46053E-08
+ kinetic energy.................   4.38208E+04
+ internal energy................   9.98428E+02
+ stonewall energy...............   1.80388E+02 wall#    1
+ stonewall energy...............  -5.51559E-13 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.49996E+04
+ total energy / initial energy..   9.99992E-01
+ energy ratio w/o eroded energy.   9.99992E-01
+ global x velocity..............  -1.93794E-02
+ global y velocity..............  -1.57467E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    3530 is controlled by beam            4920 of part         2
+
+ time...........................   2.24956E-04
+ time step......................   6.46035E-08
+ kinetic energy.................   4.37513E+04
+ internal energy................   1.05852E+03
+ stonewall energy...............   1.89999E+02 wall#    1
+ stonewall energy...............   1.30562E-13 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.49998E+04
+ total energy / initial energy..   9.99997E-01
+ energy ratio w/o eroded energy.   9.99997E-01
+ global x velocity..............  -1.79838E-02
+ global y velocity..............  -1.57468E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    3762 is controlled by beam            4920 of part         2
+
+ time...........................   2.39944E-04
+ time step......................   6.46064E-08
+ kinetic energy.................   4.36798E+04
+ internal energy................   1.12171E+03
+ stonewall energy...............   1.98257E+02 wall#    1
+ stonewall energy...............   1.30562E-13 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.49998E+04
+ total energy / initial energy..   9.99996E-01
+ energy ratio w/o eroded energy.   9.99996E-01
+ global x velocity..............  -2.40372E-02
+ global y velocity..............  -1.57469E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    3996 is controlled by beam            4920 of part         2
+
+ time...........................   2.54962E-04
+ time step......................   6.46065E-08
+ kinetic energy.................   4.36213E+04
+ internal energy................   1.17357E+03
+ stonewall energy...............   2.05047E+02 wall#    1
+ stonewall energy...............  -5.51559E-13 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.50000E+04
+ total energy / initial energy..   1.00000E+00
+ energy ratio w/o eroded energy.   1.00000E+00
+ global x velocity..............  -3.57084E-02
+ global y velocity..............  -1.57469E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    4228 is controlled by beam            4920 of part         2
+
+ time...........................   2.69951E-04
+ time step......................   6.46042E-08
+ kinetic energy.................   4.35522E+04
+ internal energy................   1.23121E+03
+ stonewall energy...............   2.16722E+02 wall#    1
+ stonewall energy...............  -2.59792E-12 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.50001E+04
+ total energy / initial energy..   1.00000E+00
+ energy ratio w/o eroded energy.   1.00000E+00
+ global x velocity..............  -2.79877E-02
+ global y velocity..............  -1.57470E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    4460 is controlled by beam            4920 of part         2
+
+ time...........................   2.84939E-04
+ time step......................   6.46003E-08
+ kinetic energy.................   4.34927E+04
+ internal energy................   1.28270E+03
+ stonewall energy...............   2.24885E+02 wall#    1
+ stonewall energy...............  -3.96216E-12 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.50003E+04
+ total energy / initial energy..   1.00001E+00
+ energy ratio w/o eroded energy.   1.00001E+00
+ global x velocity..............  -1.06060E-02
+ global y velocity..............  -1.57470E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    4693 is controlled by beam            4920 of part         2
+
+ time...........................   2.99992E-04
+ time step......................   6.46043E-08
+ kinetic energy.................   4.34234E+04
+ internal energy................   1.34224E+03
+ stonewall energy...............   2.34552E+02 wall#    1
+ stonewall energy...............  -9.87388E-12 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.50002E+04
+ total energy / initial energy..   1.00000E+00
+ energy ratio w/o eroded energy.   1.00000E+00
+ global x velocity..............  -1.60390E-02
+ global y velocity..............  -1.57471E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    4925 is controlled by beam            4920 of part         2
+
+ time...........................   3.14980E-04
+ time step......................   6.46033E-08
+ kinetic energy.................   4.33627E+04
+ internal energy................   1.39608E+03
+ stonewall energy...............   2.41658E+02 wall#    1
+ stonewall energy...............  -1.10107E-11 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.50004E+04
+ total energy / initial energy..   1.00001E+00
+ energy ratio w/o eroded energy.   1.00001E+00
+ global x velocity..............  -1.45292E-02
+ global y velocity..............  -1.57471E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    5157 is controlled by beam            4920 of part         2
+
+ time...........................   3.29967E-04
+ time step......................   6.46027E-08
+ kinetic energy.................   4.33027E+04
+ internal energy................   1.44727E+03
+ stonewall energy...............   2.50347E+02 wall#    1
+ stonewall energy...............  -1.19202E-11 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.50003E+04
+ total energy / initial energy..   1.00001E+00
+ energy ratio w/o eroded energy.   1.00001E+00
+ global x velocity..............  -9.13226E-03
+ global y velocity..............  -1.57472E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    5389 is controlled by beam            4920 of part         2
+
+ time...........................   3.44956E-04
+ time step......................   6.46093E-08
+ kinetic energy.................   4.32348E+04
+ internal energy................   1.50318E+03
+ stonewall energy...............   2.62069E+02 wall#    1
+ stonewall energy...............  -1.66951E-11 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.50001E+04
+ total energy / initial energy..   1.00000E+00
+ energy ratio w/o eroded energy.   1.00000E+00
+ global x velocity..............  -1.04389E-02
+ global y velocity..............  -1.57472E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    5623 is controlled by beam            6104 of part         2
+
+ time...........................   3.59973E-04
+ time step......................   6.26118E-08
+ kinetic energy.................   4.31737E+04
+ internal energy................   1.55750E+03
+ stonewall energy...............   2.69123E+02 wall#    1
+ stonewall energy...............  -1.76046E-11 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.50003E+04
+ total energy / initial energy..   1.00001E+00
+ energy ratio w/o eroded energy.   1.00001E+00
+ global x velocity..............  -1.50705E-02
+ global y velocity..............  -1.57473E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    5860 is controlled by beam            6104 of part         2
+
+ time...........................   3.75000E-04
+ time step......................   6.42084E-08
+ kinetic energy.................   4.31286E+04
+ internal energy................   1.59663E+03
+ stonewall energy...............   2.74921E+02 wall#    1
+ stonewall energy...............  -1.66951E-11 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.50001E+04
+ total energy / initial energy..   1.00000E+00
+ energy ratio w/o eroded energy.   1.00000E+00
+ global x velocity..............  -1.67182E-02
+ global y velocity..............  -1.57473E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    6092 is controlled by beam            4920 of part         2
+
+ time...........................   3.89958E-04
+ time step......................   6.46035E-08
+ kinetic energy.................   4.30911E+04
+ internal energy................   1.62937E+03
+ stonewall energy...............   2.79649E+02 wall#    1
+ stonewall energy...............  -1.76046E-11 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.50001E+04
+ total energy / initial energy..   1.00000E+00
+ energy ratio w/o eroded energy.   1.00000E+00
+ global x velocity..............  -2.37563E-02
+ global y velocity..............  -1.57473E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    6324 is controlled by beam            4920 of part         2
+
+ time...........................   4.04946E-04
+ time step......................   6.46075E-08
+ kinetic energy.................   4.30288E+04
+ internal energy................   1.67869E+03
+ stonewall energy...............   2.92332E+02 wall#    1
+ stonewall energy...............  -1.85141E-11 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.49998E+04
+ total energy / initial energy..   9.99997E-01
+ energy ratio w/o eroded energy.   9.99997E-01
+ global x velocity..............  -2.30965E-02
+ global y velocity..............  -1.57474E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    6562 is controlled by beam             520 of part         1
+
+ time...........................   4.19944E-04
+ time step......................   6.15377E-08
+ kinetic energy.................   4.28173E+04
+ internal energy................   1.85201E+03
+ stonewall energy...............   3.28790E+02 wall#    1
+ stonewall energy...............  -2.01057E-11 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.49981E+04
+ total energy / initial energy..   9.99958E-01
+ energy ratio w/o eroded energy.   9.99958E-01
+ global x velocity..............  -2.33544E-02
+ global y velocity..............  -1.57475E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    6800 is controlled by beam             196 of part         1
+
+ time...........................   4.34943E-04
+ time step......................   6.29681E-08
+ kinetic energy.................   4.25623E+04
+ internal energy................   2.07244E+03
+ stonewall energy...............   3.63552E+02 wall#    1
+ stonewall energy...............   3.80432E-04 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.49983E+04
+ total energy / initial energy..   9.99963E-01
+ energy ratio w/o eroded energy.   9.99963E-01
+ global x velocity..............  -3.07543E-02
+ global y velocity..............  -1.57472E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    7036 is controlled by beam             520 of part         1
+
+ time...........................   4.49949E-04
+ time step......................   6.37866E-08
+ kinetic energy.................   4.23088E+04
+ internal energy................   2.29531E+03
+ stonewall energy...............   3.93531E+02 wall#    1
+ stonewall energy...............   1.39735E-02 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.49977E+04
+ total energy / initial energy..   9.99949E-01
+ energy ratio w/o eroded energy.   9.99949E-01
+ global x velocity..............  -1.03075E-02
+ global y velocity..............  -1.57447E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    7271 is controlled by beam             520 of part         1
+
+ time...........................   4.64939E-04
+ time step......................   6.38022E-08
+ kinetic energy.................   4.20885E+04
+ internal energy................   2.50198E+03
+ stonewall energy...............   4.07137E+02 wall#    1
+ stonewall energy...............   7.15465E-02 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.49977E+04
+ total energy / initial energy..   9.99949E-01
+ energy ratio w/o eroded energy.   9.99949E-01
+ global x velocity..............  -4.76628E-03
+ global y velocity..............  -1.57400E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    7507 is controlled by beam             520 of part         1
+
+ time...........................   4.79996E-04
+ time step......................   6.37948E-08
+ kinetic energy.................   4.18440E+04
+ internal energy................   2.72904E+03
+ stonewall energy...............   4.23104E+02 wall#    1
+ stonewall energy...............   8.52947E-01 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.49970E+04
+ total energy / initial energy..   9.99934E-01
+ energy ratio w/o eroded energy.   9.99934E-01
+ global x velocity..............  -8.26258E-03
+ global y velocity..............  -1.57338E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    7742 is controlled by beam             520 of part         1
+
+ time...........................   4.94987E-04
+ time step......................   6.37956E-08
+ kinetic energy.................   4.16249E+04
+ internal energy................   2.93521E+03
+ stonewall energy...............   4.34844E+02 wall#    1
+ stonewall energy...............   1.99178E+00 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.49970E+04
+ total energy / initial energy..   9.99934E-01
+ energy ratio w/o eroded energy.   9.99934E-01
+ global x velocity..............  -1.40916E-02
+ global y velocity..............  -1.57268E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    7977 is controlled by beam            5274 of part         2
+
+ time...........................   5.09950E-04
+ time step......................   6.18940E-08
+ kinetic energy.................   4.14132E+04
+ internal energy................   3.13141E+03
+ stonewall energy...............   4.47076E+02 wall#    1
+ stonewall energy...............   4.70751E+00 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.49964E+04
+ total energy / initial energy..   9.99920E-01
+ energy ratio w/o eroded energy.   9.99920E-01
+ global x velocity..............   1.79689E-02
+ global y velocity..............  -1.57175E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    8214 is controlled by beam             520 of part         1
+
+ time...........................   5.24947E-04
+ time step......................   6.37908E-08
+ kinetic energy.................   4.12763E+04
+ internal energy................   3.25787E+03
+ stonewall energy...............   4.53997E+02 wall#    1
+ stonewall energy...............   8.05877E+00 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.49962E+04
+ total energy / initial energy..   9.99917E-01
+ energy ratio w/o eroded energy.   9.99917E-01
+ global x velocity..............  -6.02567E-03
+ global y velocity..............  -1.57063E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    8449 is controlled by beam             520 of part         1
+
+ time...........................   5.39938E-04
+ time step......................   6.37841E-08
+ kinetic energy.................   4.10741E+04
+ internal energy................   3.43687E+03
+ stonewall energy...............   4.59072E+02 wall#    1
+ stonewall energy...............   2.58034E+01 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.49958E+04
+ total energy / initial energy..   9.99908E-01
+ energy ratio w/o eroded energy.   9.99908E-01
+ global x velocity..............   2.71253E-02
+ global y velocity..............  -1.56680E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    8685 is controlled by beam             520 of part         1
+
+ time...........................   5.54977E-04
+ time step......................   6.37853E-08
+ kinetic energy.................   4.07918E+04
+ internal energy................   3.68062E+03
+ stonewall energy...............   4.65868E+02 wall#    1
+ stonewall energy...............   5.62397E+01 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.49946E+04
+ total energy / initial energy..   9.99880E-01
+ energy ratio w/o eroded energy.   9.99880E-01
+ global x velocity..............  -6.81934E-05
+ global y velocity..............  -1.55948E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    8926 is controlled by beam            5246 of part         2
+
+ time...........................   5.69944E-04
+ time step......................   6.03982E-08
+ kinetic energy.................   4.03987E+04
+ internal energy................   4.01174E+03
+ stonewall energy...............   4.69649E+02 wall#    1
+ stonewall energy...............   1.13177E+02 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.49932E+04
+ total energy / initial energy..   9.99850E-01
+ energy ratio w/o eroded energy.   9.99850E-01
+ global x velocity..............  -5.00176E-02
+ global y velocity..............  -1.54884E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    9173 is controlled by beam            2194 of part         2
+
+ time...........................   5.84950E-04
+ time step......................   6.20331E-08
+ kinetic energy.................   3.88443E+04
+ internal energy................   5.22036E+03
+ stonewall energy...............   5.00126E+02 wall#    1
+ stonewall energy...............   4.20245E+02 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.49851E+04
+ total energy / initial energy..   9.99669E-01
+ energy ratio w/o eroded energy.   9.99669E-01
+ global x velocity..............  -3.35882E-02
+ global y velocity..............  -1.50097E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle    9576 is controlled by beam            1644 of part         1
+
+ time...........................   5.99996E-04
+ time step......................   1.44253E-08
+ kinetic energy.................   3.30510E+04
+ internal energy................   9.81383E+03
+ stonewall energy...............   1.05942E+03 wall#    1
+ stonewall energy...............   1.01604E+03 wall#    2
+ spring and damper energy.......   1.00000E-20
+ hourglass energy ..............   0.00000E+00
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   4.49403E+04
+ total energy / initial energy..   9.98673E-01
+ energy ratio w/o eroded energy.   9.98673E-01
+ global x velocity..............   2.14571E-02
+ global y velocity..............  -1.36946E+02
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
